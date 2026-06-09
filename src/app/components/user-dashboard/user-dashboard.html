@@ -1,0 +1,45 @@
+<div class="dashboard-wrapper">
+  <nav class="glass-panel top-nav">
+    <h2>World Cup Poller</h2>
+    <button class="btn btn-secondary" (click)="logout()">Logout</button>
+  </nav>
+
+  <div class="welcome-banner glass-panel">
+    <h3>Cast Your Vote!</h3>
+    <p *ngIf="!hasVoted">Select your favorite team below. You can only vote once!</p>
+    <p *ngIf="hasVoted" class="success-text">You have successfully cast your vote. Thank you!</p>
+    <p *ngIf="voteError" class="error-text">{{ voteError }}</p>
+
+    <div *ngIf="!isPublic" style="margin-top: 1.5rem; padding: 1rem; background-color: #fef3c7; color: #92400e; border-radius: 4px; border: 1px solid #f59e0b;">
+      <strong>Results not yet live.</strong> The admin has not published the polling results yet.
+    </div>
+
+    <div *ngIf="isPublic && winner" style="margin-top: 1.5rem; padding: 1rem; background-color: #d1fae5; color: #065f46; border-radius: 4px; border: 1px solid #10b981;">
+      <strong>Winning Team: {{ winner.teamName }}!</strong> ({{ winner.voteCount }} votes)
+    </div>
+  </div>
+
+  <div class="glass-panel list-card mt-4">
+    <div class="header-split">
+      <h3>Competing Teams</h3>
+      <span class="status-badge" [ngClass]="{'public': isPublic, 'hidden': !isPublic}">
+        Results: {{ isPublic ? 'Live' : 'Hidden' }}
+      </span>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-item glass-panel" *ngFor="let team of teams">
+        <img [src]="team.logoUrl" (error)="team.logoUrl = 'https://via.placeholder.com/60?text=Logo'" alt="logo" class="team-logo">
+        <div class="team-info">
+          <h4>{{ team.teamName }}</h4>
+          <button *ngIf="!hasVoted" class="btn btn-primary mt-2" (click)="castVote(team.id)">Vote</button>
+          
+          <!-- Only show vote badge if results are public OR user has voted but we still hide it if not public based on API -->
+          <div *ngIf="isPublic" class="vote-badge mt-2">
+            {{ team.voteCount }} Votes
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

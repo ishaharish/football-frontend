@@ -1,0 +1,27 @@
+@import '../admin-dashboard/admin-dashboard.scss';
+
+.welcome-banner {
+  margin-bottom: 2rem;
+}
+
+.success-text {
+  color: #10b981;
+}
+
+.header-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.status-badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  border: 1px solid var(--border-color);
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
