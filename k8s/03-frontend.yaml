@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: football-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: football-frontend
+  template:
+    metadata:
+      labels:
+        app: football-frontend
+    spec:
+      containers:
+        - name: football-frontend
+          image: ishaacr.azurecr.io/football-frontend:latest
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: football-frontend
+spec:
+  type: LoadBalancer
+  selector:
+    app: football-frontend
+  ports:
+    - port: 80
+      targetPort: 80

@@ -1,0 +1,8 @@
+@import '../user-dashboard/user-dashboard.scss';
+
+.team-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}

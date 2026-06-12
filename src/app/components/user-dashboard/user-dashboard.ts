@@ -1,14 +1,15 @@
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { AuthService } from '../../services/auth';
 import { PollService } from '../../services/poll';
 
 @Component({
   selector: 'app-user-dashboard',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './user-dashboard.html',
-  styleUrl: './user-dashboard.scss'
+  styleUrls: ['./user-dashboard.scss']
 })
 export class UserDashboardComponent implements OnInit {
   authService = inject(AuthService);

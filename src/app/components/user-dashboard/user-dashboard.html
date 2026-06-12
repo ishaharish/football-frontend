@@ -1,10 +1,14 @@
 <div class="dashboard-wrapper">
-  <nav class="glass-panel top-nav">
-    <h2>World Cup Poller</h2>
+  <nav class="glass-panel top-nav" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; margin-bottom: 2rem;">
+    <div class="nav-brand" style="font-weight: bold; font-size: 1.25rem; color: #4f46e5;">FIFA'26 POLLS</div>
+    <div class="nav-links" style="display: flex; gap: 1.5rem;">
+      <a routerLink="/user" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" style="color: #1e293b; text-decoration: none; font-weight: 600; font-size: 1.1rem;">Polls</a>
+      <a routerLink="/results" routerLinkActive="active" style="color: #1e293b; text-decoration: none; font-weight: 600; font-size: 1.1rem;">Results</a>
+    </div>
     <button class="btn btn-secondary" (click)="logout()">Logout</button>
   </nav>
 
-  <div class="welcome-banner glass-panel">
+  <div class="welcome-banner panel">
     <h3>Cast Your Vote!</h3>
     <p *ngIf="!hasVoted">Select your favorite team below. You can only vote once!</p>
     <p *ngIf="hasVoted" class="success-text">You have successfully cast your vote. Thank you!</p>
